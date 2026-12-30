@@ -1,0 +1,119 @@
+.results-section {
+  background-color: var(--main);
+  color: var(--background);
+}
+
+.results-section .section-text {
+  color: var(--on-dark);
+}
+
+.results-section :focus-visible {
+  outline-color: var(--background);
+}
+
+.results-content .button {
+  margin-top: 28px;
+}
+
+.results-compare {
+  --split: 50%;
+
+  position: relative;
+  margin: 40px -20px 0;
+  overflow: hidden;
+  background-color: var(--main);
+  user-select: none;
+}
+
+.results-image {
+  width: 100%;
+  aspect-ratio: 480 / 508;
+  object-fit: cover;
+}
+
+.results-image-before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.results-tag {
+  position: absolute;
+  bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background-color: var(--main);
+  font-size: 15px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.results-tag-before {
+  left: 16px;
+}
+
+.results-tag-after {
+  right: 16px;
+}
+
+.results-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.results-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 3px;
+  background-color: var(--background);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.results-handle svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: content-box;
+  max-width: none;
+  padding: 12px;
+  border-radius: 16px;
+  background-color: var(--background);
+  color: var(--main);
+  transform: translate(-50%, -50%);
+}
+
+.results-range:focus-visible + .results-handle svg {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .results-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: center;
+  }
+
+  .results-compare {
+    margin: 0;
+    border-radius: var(--radius-large);
+  }
+}
+
+@media (min-width: 1280px) {
+  .results-container {
+    grid-template-columns: minmax(0, 1fr) 560px;
+    gap: 72px;
+  }
+}

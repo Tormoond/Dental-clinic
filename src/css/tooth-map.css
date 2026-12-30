@@ -1,0 +1,90 @@
+.tooth-map {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tooth-gum {
+  fill: none;
+  stroke: var(--glove-deep);
+  stroke-width: 80;
+  stroke-linecap: round;
+}
+
+.tooth {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tooth-hit {
+  fill: transparent;
+}
+
+.tooth-shape {
+  --crown: var(--enamel);
+  --table: var(--enamel-shade);
+  --groove: var(--enamel-groove);
+
+  transition: transform 0.25s var(--ease);
+}
+
+.tooth-crown {
+  fill: var(--crown);
+  transition: fill 0.2s;
+}
+
+.tooth-table {
+  fill: var(--table);
+  transition: fill 0.2s;
+}
+
+.tooth-groove {
+  fill: none;
+  stroke: var(--groove);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+@media (hover: hover) {
+  .tooth:hover .tooth-shape {
+    --table: var(--accent-pale);
+
+    transform: scale(1.1);
+  }
+}
+
+.tooth[aria-checked='true'] .tooth-shape {
+  --crown: var(--accent);
+  --table: var(--accent-soft);
+  --groove: var(--main);
+
+  transform: scale(1.16);
+}
+
+.tooth:focus-visible .tooth-crown,
+.tooth:focus-visible .tooth-shape {
+  stroke: var(--main);
+  stroke-width: 4;
+}
+
+@media (forced-colors: active) {
+  .tooth-shape {
+    --crown: Canvas;
+    --table: Canvas;
+    --groove: CanvasText;
+
+    forced-color-adjust: none;
+    stroke: CanvasText;
+  }
+
+  .tooth[aria-checked='true'] .tooth-shape {
+    --crown: Highlight;
+    --table: Highlight;
+    --groove: HighlightText;
+  }
+
+  .tooth-gum {
+    stroke: none;
+  }
+}

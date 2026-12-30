@@ -1,0 +1,656 @@
+.booking-layout {
+  margin-top: 32px;
+}
+
+.booking-form {
+  border-top: 1px solid var(--line);
+}
+
+.booking-form,
+.booking-step,
+.booking-result {
+  scroll-margin-top: 16px;
+}
+
+.booking-step {
+  border-bottom: 1px solid var(--line);
+}
+
+.booking-step-title {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.booking-step-button {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 2px 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 76px;
+  padding: 16px 0;
+  text-align: left;
+}
+
+.booking-step-number {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background-color: var(--cards-color);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.booking-step.is-done .booking-step-number {
+  background-color: var(--accent);
+}
+
+.booking-step-name {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.booking-step-answer {
+  grid-column: 2;
+  color: var(--main-soft);
+  font-size: 16px;
+}
+
+/* Українською дні тижня пишуться з малої, а рядок має починатися з великої */
+.booking-step-answer::first-letter {
+  text-transform: uppercase;
+}
+
+/* Готовий крок можна змінити: кажемо про це словом, а не лише кольором */
+.booking-step-change {
+  display: none;
+  grid-area: 1 / 3 / span 2;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.booking-step.is-done:not(.is-open) .booking-step-change {
+  display: block;
+}
+
+.booking-step-answer:empty,
+.booking-step.is-open .booking-step-answer {
+  display: none;
+}
+
+.booking-step-body {
+  padding: 8px 0 28px;
+}
+
+/* Крок 1: причина візиту */
+.booking-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.booking-service {
+  position: relative;
+  display: grid;
+  gap: 0 12px;
+  align-content: center;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--glove-deep);
+  border-radius: var(--radius);
+  background-color: var(--cards-color);
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.booking-service input,
+.booking-day input,
+.booking-time input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.booking-service-wide {
+  grid-column: 1 / -1;
+}
+
+.booking-service-name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.booking-service-price {
+  color: var(--main-soft);
+  font-size: 15px;
+}
+
+.booking-service:has(:checked),
+.booking-day:has(:checked),
+.booking-time:has(:checked) {
+  border-color: var(--main);
+  background-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--main);
+}
+
+/* Галочка: вибір видно не лише за кольором */
+.booking-service:has(:checked)::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  width: 7px;
+  height: 13px;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: rotate(42deg);
+}
+
+.booking-service:has(:checked) .booking-service-name {
+  padding-right: 18px;
+}
+
+.booking-service:has(:checked) .booking-service-price {
+  color: var(--main);
+}
+
+.booking-service:has(:focus-visible),
+.booking-day:has(:focus-visible),
+.booking-time:has(:focus-visible) {
+  outline: 3px solid var(--main);
+  outline-offset: 2px;
+}
+
+.booking-tooth {
+  margin-top: 16px;
+}
+
+.booking-tooth .link {
+  min-height: 44px;
+  padding: 0 8px;
+}
+
+.booking-next {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* «Далі» з’являється, коли є з чим іти далі */
+.booking-step:not(.is-done) .booking-next-step {
+  display: none;
+}
+
+/* Крок 2: день і час */
+.booking-urgent {
+  margin-bottom: 16px;
+}
+
+.booking-urgent .link {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.booking-soonest {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 24px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--main);
+  border-radius: var(--radius);
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 0.2s;
+}
+
+.booking-month {
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* Українською назви місяців Intl пише з малої */
+.booking-month::first-letter {
+  text-transform: uppercase;
+}
+
+.booking-weekdays,
+.booking-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.booking-weekdays {
+  margin-bottom: 6px;
+  color: var(--main-soft);
+  font-size: 13px;
+  text-align: center;
+}
+
+.booking-day,
+.booking-time {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 1.5px solid var(--glove-deep);
+  border-radius: 12px;
+  background-color: var(--cards-color);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.booking-day-mark {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.booking-day.has-mark {
+  padding-top: 11px;
+}
+
+.booking-day.is-closed {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--muted);
+  font-weight: 400;
+  cursor: not-allowed;
+}
+
+.booking-times {
+  margin-top: 24px;
+}
+
+.booking-time-any {
+  width: 100%;
+}
+
+.booking-times-group {
+  margin-top: 16px;
+}
+
+.booking-times-title {
+  margin-bottom: 8px;
+  color: var(--main-soft);
+  font-size: 15px;
+}
+
+.booking-times-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.booking-hint {
+  color: var(--main-soft);
+}
+
+/* Крок 3: контакти */
+.booking-fields {
+  display: grid;
+  gap: 18px;
+}
+
+.booking-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.booking-optional {
+  color: var(--main-soft);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.booking-input {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--field-line);
+  border-radius: var(--radius);
+  background-color: var(--background);
+  color: var(--main);
+  font: inherit;
+  resize: vertical;
+}
+
+.booking-input::placeholder {
+  color: var(--muted);
+}
+
+.booking-input:focus {
+  border-color: var(--main);
+  outline: 2px solid var(--main);
+  outline-offset: -1px;
+}
+
+.booking-input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.booking-error {
+  margin-top: 8px;
+  color: var(--error);
+  font-size: 16px;
+}
+
+.booking-consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 20px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.booking-consent input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--main);
+}
+
+.booking-callback {
+  margin-top: 12px;
+  color: var(--main-soft);
+  font-size: 16px;
+}
+
+/* З’являється, лише якщо скрипт за чотири секунди так і не прибрав її */
+.booking-fallback {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background-color: var(--glove);
+  animation: booking-fallback 0.01s 4s both;
+}
+
+@keyframes booking-fallback {
+  from {
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-fallback {
+    animation-delay: 4s !important;
+  }
+}
+
+.booking-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Талон візиту: на телефоні його роль грають відповіді в кроках */
+.booking-card {
+  display: none;
+}
+
+.booking-result {
+  padding: 28px 24px;
+  border-radius: var(--radius-large);
+  background-color: var(--cards-color);
+}
+
+.booking-result-title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.booking-result-text {
+  max-width: 48ch;
+  margin-top: 12px;
+}
+
+.booking-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.booking-result-actions .button {
+  width: 100%;
+}
+
+.booking-result > .link {
+  min-height: 44px;
+  margin-top: 12px;
+}
+
+.booking-result-list {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.booking-result-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.booking-result-row dt {
+  color: var(--main-soft);
+  font-size: 15px;
+}
+
+.booking-result-row dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.booking-result-row dd::first-letter {
+  text-transform: uppercase;
+}
+
+.booking-result-note {
+  margin-top: 16px;
+  color: var(--main-soft);
+  font-size: 16px;
+}
+
+.booking-result-note .link {
+  color: var(--main);
+}
+
+.booking-result-status:not(:empty) {
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 236px;
+    gap: 32px;
+    align-items: start;
+    margin-top: 48px;
+  }
+
+  .booking-service {
+    padding: 10px 16px;
+  }
+
+  .booking-result {
+    grid-column: 1 / -1;
+    padding: 36px;
+  }
+
+  .booking-result-row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .booking-result-actions .button {
+    width: auto;
+  }
+
+  .booking-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-field-wide {
+    grid-column: 1 / -1;
+  }
+
+  .booking-soonest,
+  .booking-next {
+    width: auto;
+    min-width: 200px;
+  }
+
+  .booking-card {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    display: block;
+    padding: 24px;
+    border-radius: var(--radius-large);
+    background-color: var(--glove);
+  }
+
+  .booking-card-title {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .booking-card-list {
+    margin-top: 16px;
+  }
+
+  .booking-card-row {
+    padding: 10px 0;
+    border-bottom: 1.5px solid var(--main);
+  }
+
+  .booking-card-row dt {
+    color: var(--main-soft);
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .booking-card-row dd {
+    min-height: 1.4em;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .booking-card-row dd::first-letter {
+    text-transform: uppercase;
+  }
+
+  .booking-card-row .is-empty {
+    color: var(--main-soft);
+    font-weight: 400;
+  }
+
+  .booking-card-note {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+
+@media (min-width: 1280px) {
+  .booking-head {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 72px;
+    align-items: end;
+  }
+
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 72px;
+  }
+
+  .booking-step-button {
+    min-height: 88px;
+  }
+
+  .booking-step-name {
+    font-size: 26px;
+  }
+
+  .booking-step-body {
+    padding-bottom: 36px;
+    padding-left: 50px;
+  }
+
+  .booking-card {
+    padding: 32px;
+  }
+
+  .booking-card-title {
+    font-size: 30px;
+  }
+
+  .booking-card-row dd {
+    font-size: 19px;
+  }
+
+  .booking-result {
+    padding: 48px;
+  }
+
+  .booking-result-title {
+    font-size: 40px;
+  }
+}
+
+@media (hover: hover) {
+  .booking-soonest:hover {
+    background-color: var(--cards-color);
+  }
+
+  .booking-service:hover:not(:has(:checked)),
+  .booking-day:hover:not(:has(:checked)):not(.is-closed),
+  .booking-time:hover:not(:has(:checked)) {
+    background-color: var(--glove);
+  }
+}
+
+@media (min-width: 768px) {
+  .booking-time-any {
+    justify-self: start;
+    width: 220px;
+  }
+}
+
+@media (forced-colors: active) {
+  .booking-service:has(:checked),
+  .booking-day:has(:checked),
+  .booking-time:has(:checked) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}

@@ -1,0 +1,30 @@
+<footer class="footer" id="contacts">
+  <div class="container footer-container">
+    <div class="footer-main">
+      <h2 class="footer-title">{{ footer.title }}</h2>
+      <a class="footer-phone" href="tel:+380443905218">+380 44 390 52 18</a>
+      <a class="footer-email" href="mailto:hello@denta.clinic"
+        >hello@denta.clinic</a
+      >
+    </div>
+    <dl class="footer-hours">
+      <div class="footer-hours-row">
+        <dt>{{ footer.weekdays }}</dt>
+        <dd>{{ footer.weekdaysHours }}</dd>
+      </div>
+      <div class="footer-hours-row">
+        <dt>{{ footer.saturday }}</dt>
+        <dd>{{ footer.saturdayHours }}</dd>
+      </div>
+      <div class="footer-hours-row">
+        <dt>{{ footer.sunday }}</dt>
+        <dd>{{ footer.sundayHours }}</dd>
+      </div>
+    </dl>
+    <p class="footer-about">{{ footer.about }}</p>
+    <div class="footer-bottom">
+      <p>© <span class="js-current-year">2026</span> {{ footer.copyright }}</p>
+      <a class="footer-link" href="#hero">{{ footer.top }}</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,120 @@
+/* Темне тло: відео знято в темному кабінеті, тож воно не випадає зі сторінки */
+.clinic-section {
+  background-color: var(--main);
+  color: var(--background);
+}
+
+.clinic-section .section-text,
+.clinic-text {
+  color: var(--on-dark);
+}
+
+.clinic-section :focus-visible {
+  outline-color: var(--background);
+}
+
+.clinic-title {
+  max-width: 18ch;
+}
+
+/* 5 / 7 зрізає лише порожню чорну смугу внизу кадру */
+.clinic-media {
+  position: relative;
+  margin-top: 32px;
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background-color: #000;
+}
+
+.clinic-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.clinic-video-button {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  background-color: var(--background);
+  color: var(--main);
+}
+
+.clinic-video-button[hidden],
+.clinic-icon-play,
+.is-paused .clinic-icon-pause {
+  display: none;
+}
+
+.is-paused .clinic-icon-play {
+  display: block;
+}
+
+.clinic-list {
+  margin-top: 28px;
+}
+
+.clinic-item {
+  padding: 18px 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+.clinic-name {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.clinic-text {
+  max-width: 44ch;
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .clinic-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 40px;
+  }
+
+  .clinic-media {
+    grid-area: 1 / 2 / -1;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .clinic-list {
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .clinic-container {
+    grid-template-columns: minmax(0, 1fr) 460px;
+    column-gap: 96px;
+  }
+
+  .clinic-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    align-content: end;
+  }
+
+  .clinic-item {
+    padding: 22px 0 26px;
+  }
+
+  .clinic-name {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,60 @@
+<section class="section results-section" id="results">
+  <div class="container results-container">
+    <div class="results-content">
+      <h2 class="section-title">{{ results.title }}</h2>
+      <p class="section-text">{{ results.text }}</p>
+      <a class="button button-light" href="#booking" data-book-service="implant"
+        >{{ results.ask }}</a
+      >
+    </div>
+    <div class="results-compare js-compare">
+      <img
+        class="results-image"
+        srcset="
+          ./img/results/results-after@1x.webp 480w,
+          ./img/results/results-after@2x.webp 548w
+        "
+        sizes="(min-width: 1280px) 540px, (min-width: 768px) 46vw, 100vw"
+        src="./img/results/results-after@1x.webp"
+        alt="{{ results.afterImage }}"
+        width="480"
+        height="508"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="results-image results-image-before"
+        srcset="
+          ./img/results/results-before@1x.webp 480w,
+          ./img/results/results-before@2x.webp 548w
+        "
+        sizes="(min-width: 1280px) 540px, (min-width: 768px) 46vw, 100vw"
+        src="./img/results/results-before@1x.webp"
+        alt="{{ results.beforeImage }}"
+        width="480"
+        height="508"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="results-tag results-tag-before" aria-hidden="true"
+        >{{ results.before }}</span
+      >
+      <span class="results-tag results-tag-after" aria-hidden="true"
+        >{{ results.after }}</span
+      >
+      <input
+        class="results-range js-compare-range"
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="{{ results.compare }}"
+      />
+      <span class="results-handle" aria-hidden="true">
+        <svg width="24" height="24">
+          <use href="./img/icons.svg#icon-drag"></use>
+        </svg>
+      </span>
+    </div>
+  </div>
+</section>

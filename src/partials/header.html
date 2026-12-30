@@ -1,0 +1,96 @@
+<a class="skip-link" href="#main">{{ header.skip }}</a>
+<header class="header js-header">
+  <div class="container header-container">
+    <a class="header-logo" href="#hero" aria-label="{{ header.home }}">
+      <svg class="header-logo-icon" width="30" height="30" aria-hidden="true">
+        <use href="./img/icons.svg#icon-tooth"></use>
+      </svg>
+      Denta
+    </a>
+
+    <nav class="header-nav" aria-label="{{ header.nav }}">
+      <ul class="header-list">
+        <li><a class="header-link" href="#clinic">{{ header.clinic }}</a></li>
+        <li><a class="header-link" href="#services">{{ header.prices }}</a></li>
+        <li>
+          <a class="header-link" href="#first-visit">{{ header.firstVisit }}</a>
+        </li>
+        <li><a class="header-link" href="#reviews">{{ header.reviews }}</a></li>
+        <li>
+          <a class="header-link" href="#questions">{{ header.questions }}</a>
+        </li>
+        <li>
+          <a class="header-link" href="#contacts">{{ header.contacts }}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <a
+      class="header-language"
+      href="{{ header.otherLanguageUrl }}"
+      hreflang="{{ header.otherLanguage }}"
+      lang="{{ header.otherLanguage }}"
+    >
+      <span aria-hidden="true">{{ header.otherLanguageShort }}</span>
+      <span class="visually-hidden">{{ header.otherLanguageName }}</span>
+    </a>
+
+    <div class="header-contact">
+      <a class="header-phone" href="tel:+380443905218">+380 44 390 52 18</a>
+      <span class="header-status js-clinic-status">{{ header.status }}</span>
+    </div>
+
+    <a class="button header-button" href="#booking">{{ header.book }}</a>
+
+    <button
+      class="header-menu-button js-open-menu"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="visually-hidden js-menu-label">{{ header.openMenu }}</span>
+      <span class="header-menu-line"></span>
+      <span class="header-menu-line"></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu js-mobile-menu" id="mobile-menu" hidden>
+  <nav
+    class="container mobile-menu-container"
+    aria-label="{{ header.mobileNav }}"
+  >
+    <ul class="mobile-menu-list">
+      <li><a class="mobile-menu-link" href="#booking">{{ header.book }}</a></li>
+      <li>
+        <a class="mobile-menu-link" href="#clinic">{{ header.clinic }}</a>
+      </li>
+      <li>
+        <a class="mobile-menu-link" href="#services">{{ header.prices }}</a>
+      </li>
+      <li>
+        <a class="mobile-menu-link" href="#first-visit"
+          >{{ header.firstVisit }}</a
+        >
+      </li>
+      <li>
+        <a class="mobile-menu-link" href="#results">{{ header.results }}</a>
+      </li>
+      <li>
+        <a class="mobile-menu-link" href="#reviews">{{ header.reviews }}</a>
+      </li>
+      <li>
+        <a class="mobile-menu-link" href="#questions">{{ header.questions }}</a>
+      </li>
+      <li>
+        <a class="mobile-menu-link" href="#contacts">{{ header.contacts }}</a>
+      </li>
+    </ul>
+    <div class="mobile-menu-contact">
+      <a class="mobile-menu-phone" href="tel:+380443905218"
+        >+380 44 390 52 18</a
+      >
+      <span class="js-clinic-status">{{ header.status }}</span>
+    </div>
+  </nav>
+</div>

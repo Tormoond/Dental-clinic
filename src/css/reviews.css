@@ -1,0 +1,61 @@
+.reviews-section {
+  background-color: var(--glove);
+}
+
+.reviews-list {
+  display: grid;
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.reviews-quote {
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+.reviews-item-lead .reviews-quote {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.reviews-author {
+  margin-top: 10px;
+  color: var(--main-soft);
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  .reviews-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 32px;
+    margin-top: 48px;
+  }
+
+  .reviews-item-lead {
+    grid-column: 1 / -1;
+  }
+
+  .reviews-item-lead .reviews-quote {
+    max-width: 30ch;
+    font-size: 32px;
+    line-height: 1.28;
+  }
+}
+
+@media (min-width: 1280px) {
+  .reviews-list {
+    gap: 72px 56px;
+  }
+
+  .reviews-item-lead .reviews-quote {
+    font-size: 44px;
+    line-height: 1.22;
+    letter-spacing: -0.03em;
+  }
+
+  .reviews-quote {
+    font-size: 18px;
+  }
+}

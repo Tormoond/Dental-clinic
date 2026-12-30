@@ -1,0 +1,36 @@
+:root {
+  /* Палітра з фото клініки: рукавички, форма, емаль */
+  --background: #ffffff;
+  --main: #0e2145;
+  --main-soft: #41526f;
+  --accent: #ff7d68; /* лише для того, що обрав клієнт */
+  --hover-color: #21407a;
+  --cards-color: #edf4fa;
+  --accent-soft: #ff9a88;
+  --accent-pale: #ffd9d2;
+  --enamel: #ffffff;
+  --enamel-shade: #e9f1f9;
+  --enamel-groove: #8fadcb;
+  --glove: #c3daee;
+  --glove-deep: #aecae4;
+  --line: #c9d8e7;
+  --muted: #5b6d89;
+  --on-dark: #c3d1e6;
+  --line-dark: #33466c;
+  --field-line: #7288a6;
+  --error: #b3261e;
+
+  --radius: 14px;
+  --radius-large: 28px;
+  --header-height: 64px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  font-family: 'Geologica', system-ui, sans-serif;
+  font-weight: 400;
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --header-height: 80px;
+  }
+}

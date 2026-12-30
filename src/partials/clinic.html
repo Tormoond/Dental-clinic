@@ -1,0 +1,58 @@
+<section class="section clinic-section" id="clinic">
+  <div class="container clinic-container">
+    <div class="clinic-head">
+      <h2 class="section-title clinic-title">{{ clinic.title }}</h2>
+      <p class="section-text">{{ clinic.text }}</p>
+    </div>
+    <div class="clinic-media js-clinic-media">
+      <video
+        class="clinic-video js-clinic-video"
+        src="./img/clinic/clinic-intro.mp4"
+        poster="./img/clinic/clinic-intro-poster.webp"
+        width="540"
+        height="960"
+        preload="none"
+        muted
+        loop
+        playsinline
+        aria-label="{{ clinic.video }}"
+      ></video>
+      <button
+        class="clinic-video-button js-clinic-video-button"
+        type="button"
+        aria-label="{{ clinic.pause }}"
+        hidden
+      >
+        <svg
+          class="clinic-icon-pause"
+          width="24"
+          height="24"
+          aria-hidden="true"
+        >
+          <use href="./img/icons.svg#icon-pause"></use>
+        </svg>
+        <svg class="clinic-icon-play" width="24" height="24" aria-hidden="true">
+          <use href="./img/icons.svg#icon-play"></use>
+        </svg>
+      </button>
+    </div>
+    <ul class="clinic-list">
+      <li class="clinic-item">
+        <h3 class="clinic-name">{{ clinic.scannerTitle }}</h3>
+        <p class="clinic-text">{{ clinic.scannerText }}</p>
+      </li>
+      <li class="clinic-item">
+        <h3 class="clinic-name">{{ clinic.ctTitle }}</h3>
+        <p class="clinic-text">{{ clinic.ctText }}</p>
+      </li>
+      <li class="clinic-item">
+        <h3 class="clinic-name">{{ clinic.microscopeTitle }}</h3>
+        <p class="clinic-text">{{ clinic.microscopeText }}</p>
+      </li>
+      <li class="clinic-item">
+        <h3 class="clinic-name">{{ clinic.previewTitle }}</h3>
+        <p class="clinic-text">{{ clinic.previewText }}</p>
+      </li>
+    </ul>
+  </div>
+</section>

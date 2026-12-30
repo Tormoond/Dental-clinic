@@ -1,0 +1,373 @@
+<section
+  class="section booking-section js-booking-area"
+  id="booking"
+  tabindex="-1"
+>
+  <div class="container">
+    <div class="booking-head">
+      <h2 class="section-title">{{ booking.title }}</h2>
+      <p class="section-text">{{ booking.text }}</p>
+    </div>
+
+    <p class="booking-fallback js-booking-fallback">
+      {{ booking.fallback }}
+      <a class="link" href="tel:+380443905218">+380 44 390 52 18</a>.
+    </p>
+
+    <div class="booking-layout">
+      <form class="booking-form js-booking-form" action="#booking" novalidate>
+        <div class="booking-step is-open js-booking-step" data-step="service">
+          <h3 class="booking-step-title">
+            <button
+              class="booking-step-button js-step-button"
+              type="button"
+              aria-expanded="true"
+              aria-controls="booking-service"
+            >
+              <span class="booking-step-number">1</span>
+              <span class="booking-step-name">{{ booking.serviceStep }}</span>
+              <span class="booking-step-answer js-step-answer"></span>
+              <span class="booking-step-change">{{ booking.change }}</span>
+            </button>
+          </h3>
+          <div class="booking-step-body" id="booking-service">
+            <div
+              class="booking-services"
+              role="radiogroup"
+              aria-label="{{ booking.serviceStep }}"
+            >
+              <label class="booking-service">
+                <input
+                  type="radio"
+                  name="service"
+                  value="pain"
+                  data-label="{{ booking.pain }}"
+                />
+                <span class="booking-service-name">{{ booking.pain }}</span>
+                <span class="booking-service-price"
+                  >{{ booking.painPrice }}</span
+                >
+              </label>
+              <label class="booking-service">
+                <input
+                  type="radio"
+                  name="service"
+                  value="checkup"
+                  data-label="{{ booking.checkup }}"
+                />
+                <span class="booking-service-name">{{ booking.checkup }}</span>
+                <span class="booking-service-price"
+                  >{{ booking.checkupPrice }}</span
+                >
+              </label>
+              <label class="booking-service">
+                <input
+                  type="radio"
+                  name="service"
+                  value="treatment"
+                  data-label="{{ booking.treatment }}"
+                />
+                <span class="booking-service-name"
+                  >{{ booking.treatment }}</span
+                >
+                <span class="booking-service-price"
+                  >{{ booking.treatmentPrice }}</span
+                >
+              </label>
+              <label class="booking-service">
+                <input
+                  type="radio"
+                  name="service"
+                  value="scan"
+                  data-label="{{ booking.scan }}"
+                />
+                <span class="booking-service-name">{{ booking.scan }}</span>
+                <span class="booking-service-price"
+                  >{{ booking.scanPrice }}</span
+                >
+              </label>
+              <label class="booking-service">
+                <input
+                  type="radio"
+                  name="service"
+                  value="implant"
+                  data-label="{{ booking.implant }}"
+                />
+                <span class="booking-service-name">{{ booking.implant }}</span>
+                <span class="booking-service-price"
+                  >{{ booking.implantPrice }}</span
+                >
+              </label>
+              <label class="booking-service">
+                <input
+                  type="radio"
+                  name="service"
+                  value="veneers"
+                  data-label="{{ booking.veneers }}"
+                />
+                <span class="booking-service-name">{{ booking.veneers }}</span>
+                <span class="booking-service-price"
+                  >{{ booking.veneersPrice }}</span
+                >
+              </label>
+              <label class="booking-service">
+                <input
+                  type="radio"
+                  name="service"
+                  value="whitening"
+                  data-label="{{ booking.whitening }}"
+                />
+                <span class="booking-service-name"
+                  >{{ booking.whitening }}</span
+                >
+                <span class="booking-service-price"
+                  >{{ booking.whiteningPrice }}</span
+                >
+              </label>
+              <label class="booking-service">
+                <input
+                  type="radio"
+                  name="service"
+                  value="braces"
+                  data-label="{{ booking.braces }}"
+                />
+                <span class="booking-service-name">{{ booking.braces }}</span>
+                <span class="booking-service-price"
+                  >{{ booking.bracesPrice }}</span
+                >
+              </label>
+              <label class="booking-service booking-service-wide">
+                <input
+                  type="radio"
+                  name="service"
+                  value="other"
+                  data-label="{{ booking.other }}"
+                />
+                <span class="booking-service-name">{{ booking.other }}</span>
+                <span class="booking-service-price"
+                  >{{ booking.otherPrice }}</span
+                >
+              </label>
+            </div>
+            <p class="booking-tooth js-booking-tooth" hidden>
+              <span class="js-booking-tooth-name"></span>
+              <button class="link js-tooth-clear" type="button">
+                {{ booking.removeTooth }}
+              </button>
+            </p>
+            <p class="booking-error js-step-error" role="alert" hidden></p>
+            <button
+              class="button booking-next booking-next-step js-step-next"
+              type="button"
+            >
+              {{ booking.chooseDay }}
+            </button>
+          </div>
+        </div>
+
+        <div class="booking-step js-booking-step" data-step="time">
+          <h3 class="booking-step-title">
+            <button
+              class="booking-step-button js-step-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="booking-time"
+            >
+              <span class="booking-step-number">2</span>
+              <span class="booking-step-name">{{ booking.timeStep }}</span>
+              <span class="booking-step-answer js-step-answer"></span>
+              <span class="booking-step-change">{{ booking.change }}</span>
+            </button>
+          </h3>
+          <div class="booking-step-body" id="booking-time" hidden>
+            <p class="booking-urgent js-booking-urgent" hidden>
+              <span class="js-urgent-text"></span>
+              <a class="link js-urgent-phone" href="tel:+380443905218"
+                >+380 44 390 52 18</a
+              >
+            </p>
+            <button
+              class="booking-soonest js-booking-soonest"
+              type="button"
+            ></button>
+            <p class="booking-month js-booking-month"></p>
+            <div class="booking-weekdays" aria-hidden="true">
+              <span>{{ booking.monday }}</span><span>{{ booking.tuesday }}</span
+              ><span>{{ booking.wednesday }}</span
+              ><span>{{ booking.thursday }}</span
+              ><span>{{ booking.friday }}</span
+              ><span>{{ booking.saturday }}</span
+              ><span>{{ booking.sunday }}</span>
+            </div>
+            <div
+              class="booking-days js-booking-days"
+              role="radiogroup"
+              aria-label="{{ booking.days }}"
+            ></div>
+            <p class="visually-hidden js-times-status" role="status"></p>
+            <div class="booking-times js-booking-times">
+              <p class="booking-hint">{{ booking.pickDay }}</p>
+            </div>
+            <p class="booking-error js-step-error" role="alert" hidden></p>
+            <button
+              class="button booking-next booking-next-step js-step-next"
+              type="button"
+            >
+              {{ booking.addNumber }}
+            </button>
+          </div>
+        </div>
+
+        <div class="booking-step js-booking-step" data-step="contact">
+          <h3 class="booking-step-title">
+            <button
+              class="booking-step-button js-step-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="booking-contact"
+            >
+              <span class="booking-step-number">3</span>
+              <span class="booking-step-name">{{ booking.contactStep }}</span>
+              <span class="booking-step-answer js-step-answer"></span>
+            </button>
+          </h3>
+          <div class="booking-step-body" id="booking-contact" hidden>
+            <div class="booking-fields">
+              <div class="booking-field">
+                <label class="booking-label" for="booking-name"
+                  >{{ booking.name }}</label
+                >
+                <input
+                  class="booking-input"
+                  id="booking-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="60"
+                  aria-describedby="booking-name-error"
+                />
+                <p class="booking-error" id="booking-name-error" hidden></p>
+              </div>
+              <div class="booking-field">
+                <label class="booking-label" for="booking-phone"
+                  >{{ booking.phone }}</label
+                >
+                <input
+                  class="booking-input"
+                  id="booking-phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  maxlength="24"
+                  placeholder="067 123 45 67"
+                  aria-describedby="booking-phone-error"
+                />
+                <p class="booking-error" id="booking-phone-error" hidden></p>
+              </div>
+              <div class="booking-field booking-field-wide">
+                <label class="booking-label" for="booking-comment"
+                  >{{ booking.comment }}
+                  <span class="booking-optional"
+                    >{{ booking.commentNote }}</span
+                  ></label
+                >
+                <textarea
+                  class="booking-input"
+                  id="booking-comment"
+                  name="comment"
+                  rows="3"
+                  maxlength="200"
+                  placeholder="{{ booking.commentExample }}"
+                ></textarea>
+              </div>
+            </div>
+            <div class="booking-trap" aria-hidden="true">
+              <input
+                name="extra"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+            <label class="booking-consent">
+              <input
+                name="consent"
+                type="checkbox"
+                aria-describedby="booking-consent-error"
+              />
+              <span>{{ booking.consent }}</span>
+            </label>
+            <p class="booking-error" id="booking-consent-error" hidden></p>
+            <p class="booking-error js-step-error" role="alert" hidden></p>
+            <button class="button booking-next js-booking-submit" type="submit">
+              {{ booking.submit }}
+            </button>
+            <p class="booking-callback js-booking-callback"></p>
+          </div>
+        </div>
+      </form>
+
+      <div class="booking-result js-booking-result" hidden>
+        <h3 class="booking-result-title js-result-title" tabindex="-1"></h3>
+        <p class="booking-result-text js-result-text"></p>
+        <dl class="booking-result-list js-result-list"></dl>
+        <div class="js-result-send">
+          <div class="booking-result-actions">
+            <button class="button js-result-confirm" type="button" hidden>
+              {{ booking.confirmSent }}
+            </button>
+            <a class="button js-result-email" href="mailto:hello@denta.clinic"
+              >{{ booking.sendEmail }}</a
+            >
+            <a class="button button-light" href="tel:+380443905218"
+              >{{ booking.call }}</a
+            >
+            <button class="button button-light js-result-copy" type="button">
+              {{ booking.copy }}
+            </button>
+          </div>
+          <p class="booking-result-note">
+            {{ booking.noEmail }}
+            <a class="link" href="mailto:hello@denta.clinic"
+              >hello@denta.clinic</a
+            >.
+          </p>
+          <p
+            class="booking-result-status js-result-copy-status"
+            role="status"
+          ></p>
+        </div>
+        <button class="link js-result-edit" type="button">
+          {{ booking.edit }}
+        </button>
+      </div>
+
+      <aside
+        class="booking-card js-booking-card"
+        aria-label="{{ booking.card }}"
+      >
+        <p class="booking-card-title">{{ booking.card }}</p>
+        <dl class="booking-card-list">
+          <div class="booking-card-row">
+            <dt>{{ booking.cardReason }}</dt>
+            <dd class="js-card-service"></dd>
+          </div>
+          <div class="booking-card-row">
+            <dt>{{ booking.cardTooth }}</dt>
+            <dd class="js-card-tooth"></dd>
+          </div>
+          <div class="booking-card-row">
+            <dt>{{ booking.cardDay }}</dt>
+            <dd class="js-card-date"></dd>
+          </div>
+          <div class="booking-card-row">
+            <dt>{{ booking.cardTime }}</dt>
+            <dd class="js-card-time"></dd>
+          </div>
+        </dl>
+        <p class="booking-card-note">{{ booking.cardNote }}</p>
+      </aside>
+    </div>
+  </div>
+</section>

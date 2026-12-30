@@ -1,0 +1,125 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--main);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+::selection {
+  background-color: var(--main);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 3px solid var(--main);
+  outline-offset: 3px;
+}
+
+/* Секції, куди переносимо фокус скриптом, рамки не потребують */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background-color: var(--main);
+  color: var(--background);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+/* Номер телефону не ламаємо на два рядки */
+.link[href^='tel:'] {
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: var(--hover-color);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  background-color: var(--main);
+  color: var(--background);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  transition:
+    background-color 0.2s,
+    transform 0.2s var(--ease);
+  touch-action: manipulation;
+}
+
+.button:hover {
+  background-color: var(--hover-color);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.button-light {
+  background-color: var(--background);
+  color: var(--main);
+}
+
+.button-light:hover {
+  background-color: var(--cards-color);
+}
+
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

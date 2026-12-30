@@ -1,0 +1,263 @@
+.hero-section {
+  padding: 20px 0 48px;
+  background-color: var(--glove);
+}
+
+.hero-title {
+  font-size: clamp(36px, 11.4vw, 60px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.hero-text {
+  max-width: 36ch;
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+
+.hero-urgent {
+  max-width: 40ch;
+  margin-top: 28px;
+  color: var(--main-soft);
+  font-size: 16px;
+}
+
+.hero-urgent .link {
+  color: var(--main);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* На вузьких телефонах карта ширша за текст, щоб у різці можна було влучити */
+.hero-map {
+  position: relative;
+  width: calc(100% + 28px);
+  margin: 20px -14px 0;
+}
+
+.hero-side {
+  position: absolute;
+  top: 51.2%;
+  color: var(--main-soft);
+  font-size: 13px;
+  line-height: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero-side-left {
+  left: 18.5%;
+}
+
+.hero-side-right {
+  right: 18.5%;
+}
+
+.hero-readout {
+  position: absolute;
+  inset: 20% 20%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-readout-title,
+.hero-readout-text {
+  text-wrap: balance;
+}
+
+.hero-readout-title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.hero-readout-text {
+  max-width: 20ch;
+  margin: 8px auto 0;
+  color: var(--main-soft);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.hero-readout-empty {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding-top: 2%;
+}
+
+.hero-readout-empty[hidden] {
+  display: none;
+}
+
+/* Два виходи для тих, хто не може показати зуб */
+.hero-options {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin-top: auto;
+}
+
+.hero-option {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--main);
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.hero-option:hover {
+  background-color: var(--main);
+  color: var(--background);
+}
+
+@media (min-width: 375px) {
+  .hero-map {
+    width: 100%;
+    max-width: 420px;
+    margin: 20px auto 0;
+  }
+
+  .hero-readout-empty {
+    padding-top: 12%;
+  }
+}
+
+.hero-readout-picked {
+  display: grid;
+  justify-items: center;
+  pointer-events: auto;
+}
+
+.hero-readout-picked[hidden] {
+  display: none;
+}
+
+.hero-readout-name {
+  max-width: 9ch;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hero-readout-button {
+  margin-top: 24px;
+  padding: 12px 18px;
+}
+
+.hero-readout-clear {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    padding: 32px 0 72px;
+  }
+
+  .hero-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 32px;
+  }
+
+  .hero-content {
+    grid-area: 2 / 1;
+  }
+
+  .hero-title {
+    max-width: 9ch;
+    font-size: clamp(56px, 8.2vw, 92px);
+  }
+
+  .hero-text {
+    margin-top: 24px;
+    font-size: 19px;
+  }
+
+  .hero-urgent {
+    grid-area: 3 / 1;
+    margin-top: 40px;
+  }
+
+  .hero-map {
+    grid-area: 1 / 2 / -1;
+    align-self: center;
+    max-width: 480px;
+    margin-top: 0;
+  }
+
+  .hero-side {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-section {
+    padding: 16px 0 72px;
+  }
+
+  .hero-container {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 64px;
+    min-height: min(calc(100svh - var(--header-height) - 88px), 920px);
+  }
+
+  .hero-title {
+    font-size: clamp(116px, 7.1vw, 136px);
+  }
+
+  .hero-text {
+    margin-top: 32px;
+    font-size: 21px;
+  }
+
+  /* Карта підлаштовується під висоту екрана, щоб уся вміщалася без прокрутки */
+  .hero-map {
+    width: clamp(
+      440px,
+      calc((100svh - var(--header-height) - 72px) * 0.775),
+      clamp(600px, 35.4vw, 680px)
+    );
+    max-width: none;
+  }
+
+  .hero-readout-title {
+    font-size: 34px;
+  }
+
+  .hero-readout-text {
+    font-size: 17px;
+  }
+
+  .hero-readout-name {
+    font-size: 54px;
+  }
+
+  .hero-options {
+    gap: 12px;
+  }
+
+  .hero-option {
+    min-height: 52px;
+    padding: 8px 24px;
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,18 @@
+.not-found-section {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--glove);
+}
+
+.not-found-title {
+  max-width: 10ch;
+  font-size: clamp(44px, 9vw, 104px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.not-found-button {
+  margin-top: 28px;
+}

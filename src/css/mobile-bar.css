@@ -1,0 +1,38 @@
+.mobile-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 15;
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px max(10px, env(safe-area-inset-bottom));
+  background-color: var(--background);
+  box-shadow: 0 -1px 0 var(--line);
+  transition:
+    transform 0.3s var(--ease),
+    visibility 0.3s;
+}
+
+/* Видима одразу: без скрипту це єдиний швидкий шлях подзвонити */
+.mobile-bar.is-hidden {
+  transform: translateY(110%);
+  visibility: hidden;
+}
+
+.mobile-bar-call {
+  flex: none;
+  width: 60px;
+  padding: 0;
+  background-color: var(--cards-color);
+}
+
+.mobile-bar-book {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .mobile-bar {
+    display: none;
+  }
+}

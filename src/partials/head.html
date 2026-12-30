@@ -1,0 +1,54 @@
+<title>{{ head.title }}</title>
+<meta name="description" content="{{ head.description }}" />
+<meta name="theme-color" content="#c3daee" />
+<meta name="format-detection" content="telephone=no" />
+<!-- Повні адреси сайту: якщо репозиторій зветься інакше, змініть їх тут,
+     у src/lang/uk.json, src/lang/en.json і public/sitemap.xml -->
+<link rel="canonical" href="{{ head.url }}" />
+<link
+  rel="alternate"
+  hreflang="uk"
+  href="https://tormoond.github.io/Dental-clinic/"
+/>
+<link
+  rel="alternate"
+  hreflang="en"
+  href="https://tormoond.github.io/Dental-clinic/en.html"
+/>
+<link
+  rel="alternate"
+  hreflang="x-default"
+  href="https://tormoond.github.io/Dental-clinic/"
+/>
+<meta property="og:url" content="{{ head.url }}" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="{{ head.locale }}" />
+<meta property="og:locale:alternate" content="{{ head.alternateLocale }}" />
+<meta property="og:title" content="{{ head.title }}" />
+<meta property="og:description" content="{{ head.socialDescription }}" />
+<meta property="og:image" content="{{ head.image }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{{ head.imageAlt }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+<link rel="alternate icon" type="image/png" href="./img/favicon.png" />
+<link rel="apple-touch-icon" href="./img/apple-touch-icon.png" />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Denta",
+    "url": "{{ head.url }}",
+    "image": "{{ head.image }}",
+    "telephone": "+380443905218",
+    "email": "hello@denta.clinic",
+    "priceRange": "₴₴",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "{{ head.city }}",
+      "addressCountry": "UA"
+    },
+    "openingHours": ["Mo-Fr 08:00-20:00", "Sa 09:00-16:00"]
+  }
+</script>

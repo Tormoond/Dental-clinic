@@ -1,0 +1,48 @@
+<section class="section hero-section" id="hero">
+  <div class="container hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ hero.title }}</h1>
+      <p class="hero-text">{{ hero.text }}</p>
+    </div>
+
+    <div class="hero-map">
+      <load src="partials/tooth-map.html" />
+      <span class="hero-side hero-side-left js-tooth-side" aria-hidden="true"
+        >{{ hero.leftSide }}</span
+      >
+      <span class="hero-side hero-side-right js-tooth-side" aria-hidden="true"
+        >{{ hero.rightSide }}</span
+      >
+      <div class="hero-readout">
+        <div class="hero-readout-empty js-tooth-empty">
+          <p class="hero-readout-title">{{ hero.pickTooth }}</p>
+          <p class="hero-readout-text">{{ hero.mirror }}</p>
+          <div class="hero-options">
+            <a class="hero-option" href="#booking" data-book-service="pain"
+              >{{ hero.unknown }}</a
+            >
+            <a class="hero-option" href="#booking" data-book-service="checkup"
+              >{{ hero.checkup }}</a
+            >
+          </div>
+        </div>
+        <div class="hero-readout-picked js-tooth-picked" hidden>
+          <p class="hero-readout-name js-tooth-name"></p>
+          <p class="hero-readout-text js-tooth-place"></p>
+          <a class="button hero-readout-button js-tooth-book" href="#booking"
+            >{{ hero.book }}</a
+          >
+          <button class="link hero-readout-clear js-tooth-clear" type="button">
+            {{ hero.clear }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hero-urgent">
+      {{ hero.urgent }}
+      <a class="link" href="tel:+380443905218">+380 44 390 52 18</a>{{
+      hero.urgentNote }}
+    </p>
+  </div>
+</section>

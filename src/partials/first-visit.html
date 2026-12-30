@@ -1,0 +1,70 @@
+<section class="section first-visit-section" id="first-visit">
+  <div class="container first-visit-container">
+    <div class="first-visit-head">
+      <h2 class="section-title">{{ firstVisit.title }}</h2>
+      <p class="section-text">{{ firstVisit.text }}</p>
+    </div>
+    <ol class="first-visit-list">
+      <li class="first-visit-item">
+        <img
+          class="first-visit-image"
+          srcset="
+            ./img/first-visit/first-visit-scan@1x.webp 340w,
+            ./img/first-visit/first-visit-scan@2x.webp 600w
+          "
+          sizes="(min-width: 768px) 260px, 100vw"
+          src="./img/first-visit/first-visit-scan@1x.webp"
+          alt="{{ firstVisit.scanImage }}"
+          width="340"
+          height="340"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <h3 class="first-visit-title">{{ firstVisit.scan }}</h3>
+          <p class="first-visit-text">{{ firstVisit.scanText }}</p>
+        </div>
+      </li>
+      <li class="first-visit-item">
+        <img
+          class="first-visit-image"
+          srcset="
+            ./img/first-visit/first-visit-plan@1x.webp 340w,
+            ./img/first-visit/first-visit-plan@2x.webp 600w
+          "
+          sizes="(min-width: 768px) 260px, 100vw"
+          src="./img/first-visit/first-visit-plan@1x.webp"
+          alt="{{ firstVisit.planImage }}"
+          width="340"
+          height="340"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <h3 class="first-visit-title">{{ firstVisit.plan }}</h3>
+          <p class="first-visit-text">{{ firstVisit.planText }}</p>
+        </div>
+      </li>
+      <li class="first-visit-item">
+        <img
+          class="first-visit-image"
+          srcset="
+            ./img/first-visit/first-visit-treatment@1x.webp 340w,
+            ./img/first-visit/first-visit-treatment@2x.webp 600w
+          "
+          sizes="(min-width: 768px) 260px, 100vw"
+          src="./img/first-visit/first-visit-treatment@1x.webp"
+          alt="{{ firstVisit.treatmentImage }}"
+          width="340"
+          height="340"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <h3 class="first-visit-title">{{ firstVisit.treatment }}</h3>
+          <p class="first-visit-text">{{ firstVisit.treatmentText }}</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

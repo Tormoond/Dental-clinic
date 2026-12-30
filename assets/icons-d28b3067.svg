@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-tooth" viewBox="0 0 32 32">
+    <path fill="currentColor" d="M9.6 3.4C12 2.4 13.7 3.9 16 3.900s4-1.5 6.4-.5c1.9.8 4.3.9 5.6 2.7 1.3 1.9.500 4 .5 6.1 0 1.4-.700 2.5-.700 3.800s.700 2.4.700 3.800c0 2.1.800 4.2-.500 6.1-1.3 1.8-3.7 1.9-5.6 2.7-2.4 1-4.1-.5-6.4-.5s-4 1.5-6.4.5C7.7 27.8 5.3 27.7 4 25.900c-1.3-1.9-.5-4-.5-6.1 0-1.4.700-2.5.700-3.800s-.7-2.4-.7-3.800c0-2.1-.8-4.2.5-6.1 1.3-1.8 3.7-1.9 5.6-2.700Z"/>
+    <path fill="none" stroke="var(--logo-groove, #c3daee)" stroke-width="2.2" stroke-linecap="round" d="M9.5 15c2.5 1.8 4.5 1.8 6.5 1s4-.8 6.5 1M14.3 16.700c-.8-2.7.4-4.2.2-7M17.7 15.300c.8 2.7-.4 4.2-.2 7"/>
+  </symbol>
+  <symbol id="icon-phone" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M5.5 3.500h3.300l1.7 4.3-2.2 1.600a12.5 12.5 0 0 0 6.3 6.300l1.6-2.2 4.3 1.700v3.300a2 2 0 0 1-2.2 2A17 17 0 0 1 3.5 5.700a2 2 0 0 1 2-2.200Z"/>
+  </symbol>
+  <symbol id="icon-drag" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/>
+  </symbol>
+  <symbol id="icon-pause" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M8.500 6v12M15.500 6v12"/>
+  </symbol>
+  <symbol id="icon-play" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 5.500v13l10.500-6.500z"/>
+  </symbol>
+</svg>
